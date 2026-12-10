@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/logo/lethalfantasy_tts_banner.svg" alt="LethalFantasy Text to Speech – every line voiced, at giant scale" width="720"></p>
+
 # LethalFantasy Text to Speech
 
 A BepInEx 5 plugin for **LethalFantasy** that voices the in-game dialogue: it plays pre-generated

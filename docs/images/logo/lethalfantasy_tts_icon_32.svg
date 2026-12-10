@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<style>
+.bg{fill:#1d1519}.bubble{fill:#fdf2f8;stroke:#f472b6;stroke-linejoin:round}.ink{fill:#9d174d}.wf{fill:#db2777}
+.wave{fill:none;stroke:#f472b6;stroke-linecap:round}.earth{fill:#3a2f35}.tiny{fill:#f4efe6}.arm{fill:none;stroke:#f4efe6;stroke-linecap:round}
+</style>
+<defs><clipPath id="clip"><rect width="160" height="160" rx="35"/></clipPath></defs>
+<rect class="bg" width="32" height="32" rx="7"/>
+<g transform="scale(0.2)"><g clip-path="url(#clip)">
+  <g transform="translate(2,-4) scale(0.75)">
+    <path class="bubble" stroke-width="6" d="M36 22 L100 22 Q120 22 120 42 L120 66 Q120 86 100 86 L36 86 Q16 86 16 66 L16 42 Q16 34 20 30 L-6 0 L30 23 Q33 22 36 22 Z"/>
+    <rect class="ink" x="30" y="40" width="28" height="8" rx="4"/><rect class="ink" x="30" y="58" width="22" height="8" rx="4"/>
+    <rect class="wf" x="70" y="40" width="7" height="28" rx="3.5"/><rect class="wf" x="82" y="32" width="7" height="44" rx="3.5"/><rect class="wf" x="94" y="42" width="7" height="24" rx="3.5"/>
+  </g>
+  <path class="wave" stroke-width="8" d="M111.6 53.8 A24 24 0 0 1 101.4 77.9"/>
+  <path class="wave" stroke-width="10" d="M127.4 51 A40 40 0 0 1 110.4 91.2"/>
+  <path class="earth" d="M-10 132 L170 132 L170 170 L-10 170 Z"/>
+  <g transform="translate(130,132) scale(2) translate(-46,-67)">
+    <rect class="tiny" x="41.5" y="55" width="4" height="12" rx="2"/><rect class="tiny" x="46.5" y="55" width="4" height="12" rx="2"/>
+    <rect class="tiny" x="40" y="44" width="12" height="14" rx="4"/>
+    <circle class="tiny" cx="46" cy="38" r="5.5"/>
+    <path class="arm" stroke-width="3" d="M41 46 L38 41 L40.5 37.5 M51 46 L54 41 L51.5 37.5"/>
+  </g>
+</g></g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+<style>.bg{fill:#1d1519}.bubble{fill:#fdf2f8}.wf{fill:#db2777}.wave{fill:none;stroke:#f472b6;stroke-linecap:round}.tiny{fill:#f4efe6}</style>
+<defs><clipPath id="clip"><rect width="160" height="160" rx="40"/></clipPath></defs>
+<rect class="bg" width="16" height="16" rx="4"/>
+<g transform="scale(0.1)"><g clip-path="url(#clip)">
+  <g transform="translate(0,-6) scale(0.8)">
+    <path class="bubble" d="M36 22 L100 22 Q120 22 120 42 L120 66 Q120 86 100 86 L36 86 Q16 86 16 66 L16 42 Q16 34 20 30 L-6 0 L30 23 Q33 22 36 22 Z"/>
+    <rect class="wf" x="40" y="38" width="12" height="32" rx="6"/><rect class="wf" x="62" y="28" width="12" height="52" rx="6"/><rect class="wf" x="84" y="40" width="12" height="28" rx="6"/>
+  </g>
+  <path class="wave" stroke-width="14" d="M121.5 56.8 A30 30 0 0 1 108.8 86.9"/>
+  <circle class="tiny" cx="132" cy="86" r="13"/>
+  <rect class="tiny" x="119" y="102" width="26" height="40" rx="9"/>
+</g></g>
+</svg>
