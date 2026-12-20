@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace LethalFantasyTTS
 {
-    [BepInPlugin(Guid, "Epicopy + Claude LethalFantasy TTS", "0.5.1")]
+    [BepInPlugin(Guid, "Epicopy + Claude LethalFantasy TTS", "0.5.2")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "com.epicopy.claude.lethalfantasytts";

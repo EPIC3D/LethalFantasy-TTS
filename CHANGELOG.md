@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.5.2 – 2026-12-20
+
+Tested against LethalFantasy beta 1.0.3 (with Handle With Care and LF Mod Menu).
 
 - New "inside" muffle, separate from the indoor one: when another mod reports that the player is enclosed
   (AppDomain flag `LF.MuffleInside`, e.g. Handle With Care), voices sound deep and dull (low-pass ~500 Hz)
