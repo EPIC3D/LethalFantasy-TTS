@@ -135,8 +135,9 @@ namespace LethalFantasyTTS
             Telepathy = cfg.Bind("Telepathy", "Enabled", true,
                 "Above TelepathyAboveHeight the giantess speaks telepathically: a clear voice inside your head, " +
                 "not positional, no distance effects.");
-            TelepathyAboveHeight = cfg.Bind("Telepathy", "AboveHeight", 1440f,
-                "Giantess size in meters (as shown in-game) above which she speaks telepathically. 1440 = normal max size.");
+            TelepathyAboveHeight = cfg.Bind("Telepathy", "AboveHeight", 3000f, new ConfigDescription(
+                "Giantess size in meters (as shown in-game) above which she speaks telepathically. 1440 = normal max size; the default 3000 keeps her physical voice until she is far bigger.",
+                new AcceptableValueRange<float>(100f, 25000f)));  // a slider in LF Mod Menu, up to the game's largest size (~23 km)
             TelepathyFade = cfg.Bind("Telepathy", "FadeMeters", 200f,
                 "Size range below AboveHeight over which the physical voice blends into telepathy.");
             TelepathyEthereal = cfg.Bind("Telepathy", "Ethereal", 0.5f, new ConfigDescription(

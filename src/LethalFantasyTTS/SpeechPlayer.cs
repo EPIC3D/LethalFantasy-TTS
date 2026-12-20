@@ -152,7 +152,7 @@ namespace LethalFantasyTTS
         private AudioLowPassFilter _lowPass;
         private AudioReverbFilter _reverb;
         private AudioEchoFilter _echo;
-        private float _indoor; // 0 = outside, 1 = under a roof (smoothed like the game's OccludeAudio)
+        private float _indoor, _inside; // 0..1: under a roof (smoothed like the game's OccludeAudio) / inside a body (another mod's flag)
         private Transform _follow;
         private Giantess _speaker;
         private bool _pausedByMenu;
@@ -683,6 +683,11 @@ namespace LethalFantasyTTS
             var player = PlayerDriver.LocalPlayer;
             bool underRoof = cfg.IndoorMuffle.Value && player != null && player.underRoof;
             _indoor = Mathf.MoveTowards(_indoor, underRoof ? 1f : 0f, Time.unscaledDeltaTime * 2f);
+            // Another mod says the player is inside a body (Handle With Care: stuck, nest, mouth): deep, dull, fast.
+            var dom = System.AppDomain.CurrentDomain;
+            bool inside = cfg.IndoorMuffle.Value && dom.GetData("LF.MuffleInside") is bool mi && mi
+                && !(dom.GetData("LF.MuffleInsideAt") is float mAt && Time.time - mAt > 0.5f);   // a stale flag (its mod stopped updating) counts as off
+            _inside = Mathf.MoveTowards(_inside, inside ? 1f : 0f, Time.unscaledDeltaTime * 6f);
 
             transform.position = _follow.position;
             // Distances scale with the giantess, so loudness stays even as she grows.
@@ -746,6 +751,8 @@ namespace LethalFantasyTTS
             float indoor = _indoor * Mathf.Clamp01(cfg.IndoorStrength.Value / 100f);
             if (indoor > 0f)
                 cutoff = Mathf.Exp(Mathf.Lerp(Mathf.Log(cutoff), Mathf.Log(Mathf.Min(cutoff, cfg.IndoorCutoff.Value)), indoor));
+            if (_inside > 0f)
+                cutoff = Mathf.Exp(Mathf.Lerp(Mathf.Log(cutoff), Mathf.Log(Mathf.Min(cutoff, 500f)), _inside));
 
             // Telepathy: the physical voice fades into a magical voice inside the player's head -
             // not positional, clear, with a shimmering chorus, a soft ringing echo, a dreamy space and

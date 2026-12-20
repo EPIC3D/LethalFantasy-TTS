@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- New "inside" muffle, separate from the indoor one: when another mod reports that the player is enclosed
+  (AppDomain flag `LF.MuffleInside`, e.g. Handle With Care), voices sound deep and dull (low-pass ~500 Hz)
+  and switch in and out within a moment. Off together with `IndoorMuffle`.
+- **LF Mod Menu** (comes with [RealityCheck](https://github.com/EPIC3D/LethalFantasy-RealityCheck)): with it
+  installed, TTS on/off, volume, telepathy on/off and the telepathy size can be changed in game, in the MODS tab of
+  the game's settings (saved to `lf-tts.cfg`).
+- Telepathy now starts above giantess size **3000 m** (was 1440 m, her normal max size), so her physical
+  voice lasts longer. Existing configs keep their value: set `Telepathy.AboveHeight` to 3000 to follow.
+
 ## 0.5.1 – 2026-11-27 (bug fixes collected after 0.5.0)
 
 Tested against LethalFantasy beta 1.0.3.

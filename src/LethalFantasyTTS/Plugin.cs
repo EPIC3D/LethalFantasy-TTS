@@ -16,6 +16,12 @@ namespace LethalFantasyTTS
 
         internal static ManualLogSource Log;
         internal static Settings Cfg;
+
+        /// <summary>Shown and editable in game by LF Mod Menu (our settings live in lf-tts.cfg, not in the BepInEx
+        /// Config). Numbers need an AcceptableValueRange there to get a slider.</summary>
+        public static System.Collections.Generic.IEnumerable<ConfigEntryBase> ModMenuEntries =>
+            Cfg == null ? new ConfigEntryBase[0]
+                        : new ConfigEntryBase[] { Cfg.Enabled, Cfg.Volume, Cfg.Telepathy, Cfg.TelepathyAboveHeight };
         private Harmony _harmony;
 
         /// <summary>Short config name BepInEx/config/lf-tts.cfg instead of the GUID-based one; the GUID stays the
