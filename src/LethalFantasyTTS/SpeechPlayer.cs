@@ -399,6 +399,7 @@ namespace LethalFantasyTTS
             _wantedNarration = narration;
             _wantedSince = Time.realtimeSinceStartup;
             _wantedKey = key;
+            _syncKey = null; // the same line again starts from its first character
             _wantedChars = System.Text.RegularExpressions.Regex.Replace(text ?? "", "<[^>]*>", "").Length;
 
             string pack = narration ? null : FindPackFile(character, text, key);
@@ -602,16 +603,27 @@ namespace LethalFantasyTTS
             float rate = dm.charSpeed * DialogueManager.TEXT_SPEED_SCALER;
             if (Localization.SelectedLanguage == LocalizationLanguage.Japanese) rate *= 0.75f;
             else if (Localization.SelectedLanguage == LocalizationLanguage.Chinese) rate *= 0.5f;
+            var type = dm.lastExpression.type;
+            bool story = type == DialogueType.StoryDialogue || type == DialogueType.StoryPoise;
+            if (story) rate *= 1.5f;
             rate = Mathf.Max(0.01f, rate);
+            // The game waits for TextMeshPro's own character count, which can be higher than the length of our
+            // cleaned text (trailing spaces, sprites): with ours the last characters could stay hidden for good.
+            var mesh = story ? dm.storyTextMesh : type == DialogueType.Followup ? dm.followupTextMesh : dm.dialogueTextMesh;
+            int chars = mesh != null && mesh.textInfo != null ? mesh.textInfo.characterCount : 0;
+            if (chars <= 0) chars = _wantedChars;
             if (_syncKey != _wantedKey)
             {
                 if (!_source.isPlaying) return; // voice not started yet: the game's own pace until it does
                 _syncKey = _wantedKey;
-                _syncStartShown = Mathf.Min(_wantedChars, dm.stateTime * rate);
+                _syncStartShown = Mathf.Min(chars, dm.stateTime * rate);
                 _syncShown = _syncStartShown;
             }
             if (dm.finishedText)
             {
+                // InterruptCurrentDialogue marks a half-revealed line as finished and expects the box to close at
+                // once. We keep it open while the voice speaks, so the rest of the text must be shown too.
+                if (mesh != null && mesh.maxVisibleCharacters < chars) mesh.maxVisibleCharacters = chars;
                 if (_source.isPlaying) dm.stateTime = 0f; // hold auto-advance while the voice still speaks
                 return;
             }
@@ -619,12 +631,24 @@ namespace LethalFantasyTTS
             if (_source.isPlaying)
             {
                 float frac = Mathf.Clamp01(_source.time / Mathf.Max(0.1f, _source.clip.length - 0.2f));
-                target = _syncStartShown + (_wantedChars - _syncStartShown) * frac;
+                target = _syncStartShown + (chars - _syncStartShown) * frac;
             }
             else
-                target = _wantedChars + 1f; // voice finished: show the rest now
+                target = chars + 1f; // voice finished: show the rest now
             _syncShown = Mathf.Max(_syncShown, target); // never hide characters already shown
             dm.stateTime = (_syncShown + 0.5f) / rate;
+        }
+
+        // ---- Small characters (shrunk by other mods) ----
+        // Below natural human size the voice gets higher and quieter; giants keep the Deepen curve. The game's own
+        // models: standing height in Unity units (= real metres) at scale 1, and the characters' natural height.
+        private float NaturalSize()
+        {
+            if (_speaker == null) return 1f;
+            float units = 19.35f, height = 1.62f; // Akipo
+            if (_wantedCharacter == CharacterType.RedTwin) { units = 18.3f; height = 1.72f; }
+            else if (_wantedCharacter == CharacterType.BlueTwin) { units = 18.35f; height = 1.70f; }
+            return Mathf.Max(0.001f, _speaker.scale * units / height);
         }
 
         private static bool PlayerHoldsSkip()
@@ -693,8 +717,18 @@ namespace LethalFantasyTTS
             // Distances scale with the giantess, so loudness stays even as she grows.
             float scale = _speaker != null ? Mathf.Max(1f, _speaker.scale) : 1f;
             float min = cfg.MinDistance.Value * scale, max = cfg.MaxDistance.Value * scale;
+            float smaller = 0f; // in 10x steps below her natural height (1 = a tenth of it)
+            if (cfg.SmallVoice.Value && _speaker != null)
+            {
+                // Square root: a shrunken voice carries less far, but stays audible at the player's usual distance.
+                float reach = Mathf.Sqrt(Mathf.Clamp(_speaker.scale, 0.0001f, 1f));
+                min *= reach;
+                max *= reach;
+                smaller = Mathf.Max(0f, -Mathf.Log10(NaturalSize()));
+            }
             _source.minDistance = min;
             _source.maxDistance = max;
+            _source.volume = cfg.Volume.Value * Mathf.Max(0.2f, 1f - cfg.SmallVolumePerTenth.Value * smaller);
 
             // Bigger body -> deeper voice. Physical: pitch ~ 1/size (vocal folds and tract scale with her),
             // weakened by DeepenStrength %. Gentle: the old fixed drop per 10x growth.
@@ -709,6 +743,7 @@ namespace LethalFantasyTTS
                     : 1f - cfg.DeepenPerTenfold.Value * strength * growth;
                 pitch = Mathf.Max(cfg.DeepenMinPitch.Value, pitch);
             }
+            if (smaller > 0f) pitch *= Mathf.Min(1.6f, 1f + cfg.SmallPitchPerTenth.Value * smaller);
             _source.pitch = pitch * _basePitch;
 
             // Bigger body -> more open-air echo, scaled by ReverbAmount (0 = off, 1 = default, 2 = double).

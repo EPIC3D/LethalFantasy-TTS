@@ -37,6 +37,9 @@ namespace LethalFantasyTTS
         public readonly ConfigEntry<bool> Deepen;
         public readonly ConfigEntry<float> DeepenPerTenfold;
         public readonly ConfigEntry<float> DeepenMinPitch;
+        public readonly ConfigEntry<bool> SmallVoice;
+        public readonly ConfigEntry<float> SmallPitchPerTenth;
+        public readonly ConfigEntry<float> SmallVolumePerTenth;
         public readonly ConfigEntry<bool> Reverb;
         public readonly ConfigEntry<float> ReverbFullAtTenfold;
         public readonly ConfigEntry<float> EchoDelayPerTenfold;
@@ -99,6 +102,14 @@ namespace LethalFantasyTTS
             Deepen = cfg.Bind("Effects", "Deepen", true, "Lower the voice as the giantess grows (also slows it slightly).");
             DeepenPerTenfold = cfg.Bind("Effects", "DeepenPerTenfold", 0.08f, "Pitch drop per 10x growth (0.08 = 8%).");
             DeepenMinPitch = cfg.Bind("Effects", "DeepenMinPitch", 0.1f, "Lowest pitch the deepening may reach (0.1 = practically no limit).");
+            SmallVoice = cfg.Bind("Effects", "SmallVoice", true,
+                "Characters shrunk by a mod: the voice carries less far, and below natural human size it gets higher and quieter.");
+            SmallPitchPerTenth = cfg.Bind("Effects", "SmallPitchPerTenth", 0.2f, new ConfigDescription(
+                "How much higher the voice gets each time she is 10x smaller than her natural height (0.2 = 20%; also speeds it up slightly).",
+                new AcceptableValueRange<float>(0f, 0.5f)));
+            SmallVolumePerTenth = cfg.Bind("Effects", "SmallVolumePerTenth", 0.25f, new ConfigDescription(
+                "How much quieter the voice gets each time she is 10x smaller than her natural height (0.25 = 25%).",
+                new AcceptableValueRange<float>(0f, 0.8f)));
             Reverb = cfg.Bind("Effects", "Reverb", true, "Open-air reverb and echo that grow with the giantess.");
             ReverbFullAtTenfold = cfg.Bind("Effects", "ReverbFullAtTenfold", 3f,
                 "Growth (in 10x steps) at which the echo is strongest; 3 = 1000x scale.");

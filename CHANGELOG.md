@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.3 – 2026-12-27
+
+For LethalFantasy beta 1.0.3. Works with Handle With Care 0.10.0 and the coming 0.11.0 (its muffle signal is unchanged).
+
+- Fix: the text could stay half written. When the game interrupted a line (e.g. a growth spurt starting), the box
+  stayed open for the voice but the rest of the text never appeared; now it is shown at once. Lines ending with
+  icons (e.g. the crystals) could also stop before the end and keep the box open.
+- Fix: a line shown twice in a row appeared at once the second time instead of following the voice.
+- **Small characters:** when a mod shrinks a character (e.g. Manabound, Handle With Care), her voice carries less
+  far, and below natural human size it gets higher and quieter. Giants sound as before. Settings: `SmallVoice`,
+  `SmallPitchPerTenth`, `SmallVolumePerTenth` in `[Effects]`, also in LF Mod Menu. No other mod is needed.
+
 ## 0.5.2 – 2026-12-20
 
 Tested against LethalFantasy beta 1.0.3 (with Handle With Care and LF Mod Menu).
