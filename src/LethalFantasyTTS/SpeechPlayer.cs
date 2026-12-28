@@ -335,12 +335,13 @@ namespace LethalFantasyTTS
                 _loading = false;
                 if (!string.IsNullOrEmpty(req.error))
                 {
+                    _voiced = false;
                     Plugin.Log.LogWarning("[TTS] voice pack load failed: " + path + ": " + req.error);
                     yield break;
                 }
                 var clip = UnityEngine.Networking.DownloadHandlerAudioClip.GetContent(req);
                 try { PlayClip(clip, "pack " + Path.GetFileName(path)); }
-                catch (Exception ex) { Plugin.Log.LogError("[TTS] playback failed: " + ex); }
+                catch (Exception ex) { _voiced = false; Plugin.Log.LogError("[TTS] playback failed: " + ex); }
             }
         }
 
@@ -389,6 +390,8 @@ namespace LethalFantasyTTS
         {
             int packSeq = ++_packSeq;
             _loading = false;
+            _voiced = false;
+            _outOfRange = false;
             string body = BuildBody(character, type, text, out bool narration);
             if (body == null) return;
 
@@ -404,7 +407,10 @@ namespace LethalFantasyTTS
 
             string pack = narration ? null : FindPackFile(character, text, key);
             if (pack != null)
+            {
+                _voiced = true; // known before the voice starts, so the text never flashes up
                 StartCoroutine(LoadPack(pack, packSeq));
+            }
             else if (Plugin.Cfg.UseServer.Value && body.Length > 0)
                 _wanted = Request(body, urgent: true);
             else if (Plugin.Cfg.DebugLog.Value)
@@ -467,6 +473,7 @@ namespace LethalFantasyTTS
             var clip = AudioClip.Create("tts", e.Samples.Length, 1, e.SampleRate, false);
             clip.SetData(e.Samples, 0);
             PlayClip(clip, "server, synth " + e.SynthMs + " ms");
+            _voiced = true; // live speech: the text stays until the voice is really there
         }
 
         private void PlayClip(AudioClip clip, string origin)
@@ -639,6 +646,26 @@ namespace LethalFantasyTTS
             dm.stateTime = (_syncShown + 0.5f) / rate;
         }
 
+        // ---- Voice only: hide the dialogue box while its line is spoken (HideTextWhenVoiced) ----
+        private bool _voiced;      // the current line has a voice (file found, or live speech ready)
+        private bool _outOfRange;  // she was too far away to be heard during this line: keep its text visible
+
+        /// <summary>Runs after the game's own Update, which fades the box in every frame; once we stop, the game
+        /// fades it back in by itself. The player's answer choices are a separate canvas and stay visible.</summary>
+        private void HideVoicedText()
+        {
+            var cfg = Plugin.Cfg;
+            if (!cfg.HideTextWhenVoiced.Value || !_voiced || _wantedNarration || string.IsNullOrEmpty(_wantedKey)) return;
+            var dm = DialogueManager.Instance;
+            if (dm == null || dm.canvasGroup == null || dm.lastExpression.text != _wantedKey) return;
+            if (!cfg.Enabled.Value || cfg.Volume.Value < 0.01f || AudioListener.volume < 0.01f) return; // muted
+            // The volume falls linearly to silence at maxDistance (not when telepathic: spatialBlend is 0 then).
+            if (_source.isPlaying && _follow != null && _source.spatialBlend > 0.9f && ListenerPos(out var lp) &&
+                Vector3.Distance(lp, _follow.position) > _source.maxDistance * 0.9f)
+                _outOfRange = true;
+            if (!_outOfRange) dm.canvasGroup.alpha = 0f;
+        }
+
         // ---- Small characters (shrunk by other mods) ----
         // Below natural human size the voice gets higher and quieter; giants keep the Deepen curve. The game's own
         // models: standing height in Unity units (= real metres) at scale 1, and the characters' natural height.
@@ -672,6 +699,8 @@ namespace LethalFantasyTTS
         private void LateUpdate()
         {
             var cfg = Plugin.Cfg;
+            try { HideVoicedText(); }
+            catch (Exception ex) { if (cfg.DebugLog.Value) Plugin.Log.LogWarning("[TTS] hide text: " + ex.Message); }
             // Safety net: with the text following the voice the dialogue stays open until the voice ends, so a
             // voice that keeps playing after the dialogue closed means the player skipped it.
             if (cfg.TextSyncToVoice.Value && _source.isPlaying && !_wantedNarration)

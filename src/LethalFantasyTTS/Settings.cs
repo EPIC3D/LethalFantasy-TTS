@@ -62,6 +62,7 @@ namespace LethalFantasyTTS
         public readonly ConfigEntry<bool> MouthSync;
         public readonly ConfigEntry<bool> ReadMemoryOrb;
         public readonly ConfigEntry<bool> TextSyncToVoice;
+        public readonly ConfigEntry<bool> HideTextWhenVoiced;
         public readonly ConfigEntry<float> MouthRate;
 
         // Only English voices for now; other languages are skipped.
@@ -158,6 +159,9 @@ namespace LethalFantasyTTS
             TextSyncToVoice = cfg.Bind("Text", "SyncToVoice", true,
                 "While a voice line plays, the dialogue text is revealed at the voice's pace (it finishes with the " +
                 "voice) and auto-advance waits until the voice has finished. Clicking still skips.");
+            HideTextWhenVoiced = cfg.Bind("Text", "HideWhenVoiced", false,
+                "Voice only: hide the dialogue box while its line is spoken. The text still appears when you could " +
+                "not hear the line: no voice file, voice disabled, volume 0 or the speaker out of hearing range.");
             ReadMemoryOrb = cfg.Bind("Story", "ReadMemoryOrb", true,
                 "Play the audiobook for Memory Orb pages (voices/en/STORY/<page key>.ogg) while you read them.");
             MouthSync = cfg.Bind("Mouth", "Sync", true,

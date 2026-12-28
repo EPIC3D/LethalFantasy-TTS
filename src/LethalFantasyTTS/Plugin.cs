@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace LethalFantasyTTS
 {
-    [BepInPlugin(Guid, "Epicopy + Claude LethalFantasy TTS", "0.5.3")]
+    [BepInPlugin(Guid, "Epicopy + Claude LethalFantasy TTS", "0.5.4")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "com.epicopy.claude.lethalfantasytts";
@@ -21,7 +21,7 @@ namespace LethalFantasyTTS
         /// Config). Numbers need an AcceptableValueRange there to get a slider.</summary>
         public static System.Collections.Generic.IEnumerable<ConfigEntryBase> ModMenuEntries =>
             Cfg == null ? new ConfigEntryBase[0]
-                        : new ConfigEntryBase[] { Cfg.Enabled, Cfg.Volume, Cfg.Telepathy, Cfg.TelepathyAboveHeight,
+                        : new ConfigEntryBase[] { Cfg.Enabled, Cfg.Volume, Cfg.HideTextWhenVoiced, Cfg.Telepathy, Cfg.TelepathyAboveHeight,
                                                   Cfg.SmallVoice, Cfg.SmallPitchPerTenth, Cfg.SmallVolumePerTenth };
         private Harmony _harmony;
 

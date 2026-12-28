@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.4 – 2026-12-28
+
+For LethalFantasy beta 1.0.3.
+
+- **Voice only (off by default):** `[Text] HideWhenVoiced` hides the dialogue box while its line is spoken. The text
+  still appears when you could not hear the line: no voice file, voice disabled, volume 0, or the speaker out of
+  hearing range. Your answer choices stay visible. Also in LF Mod Menu.
+- The zip contains `game-versions.txt`, so the LethalFantasy Mod Manager can show which game versions it was tested with.
+
 ## 0.5.3 – 2026-12-27
 
 For LethalFantasy beta 1.0.3. Works with Handle With Care 0.10.0 and the coming 0.11.0 (its muffle signal is unchanged).
