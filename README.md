@@ -46,7 +46,9 @@ Questions (male voices, silent lines, other languages, …): see the **[FAQ](doc
    <https://github.com/BepInEx/BepInEx/releases> – start the game once so BepInEx creates its folders.
 2. Unzip the plugin release into the game folder – it creates
    `<game>\BepInEx\plugins\LethalFantasyTTS\LFTTS.dll`.
-3. Unzip the voice packs (separate downloads, one per character) into the game folder too; they go to
+3. Download the voice packs from the first release, **[LF Text to Speech v0.5.0](https://github.com/EPIC3D/LethalFantasy-TTS/releases/tag/v0.5.0)**:
+   newer releases contain only the plugin, and the packs work with them too. Take `Voices-All`, or single packs.
+   Unzip them into the game folder too; they go to
    `<game>\BepInEx\plugins\LethalFantasyTTS\voices\en\`:
    ```
    voices/en/AKIPO/<KEY>.ogg
@@ -56,7 +58,7 @@ Questions (male voices, silent lines, other languages, …): see the **[FAQ](doc
    Files are named after the game's translation key (as on the game's Weblate), with
    `__he` / `__she` / `__they` for lines that depend on the player's identity. Any single file can
    be replaced by your own recording or render.
-   Release downloads: `Voices-Akipo`, `Voices-Red`, `Voices-Blue`, `Voices-MemoryOrb-Audiobook`
+   Packs in [v0.5.0](https://github.com/EPIC3D/LethalFantasy-TTS/releases/tag/v0.5.0): `Voices-Akipo`, `Voices-Red`, `Voices-Blue`, `Voices-MemoryOrb-Audiobook`
    (the Memory Orb story, read aloud when you open a page) or `Voices-All` (all four), plus the optional
    `Voices-Akipo-Interactions-Acting-WIP`.
    **Note:** the default voice packs are a **tech demo without acting direction**: there was no budget
