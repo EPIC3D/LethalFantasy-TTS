@@ -1,4 +1,13 @@
-<p align="center"><img src="docs/images/logo/lethalfantasy_tts_banner.svg" alt="LethalFantasy Text to Speech – every line voiced, at giant scale" width="720"></p>
+<p align="center">
+  <img src="docs/images/logo/lethalfantasy_tts_banner.svg" alt="LethalFantasy TTS" width="600">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/downloads/EPIC3D/LethalFantasy-TTS/total?color=green&label=Total%20Downloads" alt="Total Downloads">
+  <img src="https://img.shields.io/github/downloads/EPIC3D/LethalFantasy-TTS/latest/total?color=blue&label=Latest%20Release" alt="Latest Release Downloads">
+</p>
+
+<br>
 
 # LethalFantasy Text to Speech
 
