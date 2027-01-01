@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace LethalFantasyTTS
 {
-    [BepInPlugin(Guid, "Epicopy + Claude LethalFantasy TTS", "0.5.4")]
+    [BepInPlugin(Guid, "Text to Speech", "0.5.5")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "com.epicopy.claude.lethalfantasytts";
@@ -115,6 +115,20 @@ namespace LethalFantasyTTS
                         RichTextTags.Replace(t ?? string.Empty, string.Empty).Trim(), next.text);
                 }
             }
+        }
+    }
+
+    // Game bug (1.0.3, 1.0.4): the English he/she/they words are only set up while the language is English, so after
+    // starting in another language and switching to English, every line containing {they} throws inside
+    // SetupNextString (before our postfix runs). Applying the player's own setting again sets them up.
+    [HarmonyPatch(typeof(Localization), nameof(Localization.SetLanguage))]
+    internal static class LanguageSwitch
+    {
+        [HarmonyPostfix]
+        private static void Postfix()
+        {
+            try { Localization.SetIdentity(Localization.SelectedIdentity); }
+            catch (System.Exception ex) { Plugin.Log.LogError("[TTS] language switch: " + ex); }
         }
     }
 

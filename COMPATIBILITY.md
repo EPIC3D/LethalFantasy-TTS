@@ -5,6 +5,7 @@ still work with it, or only in part.
 
 | Mod version | Works with game version | Notes |
 |---|---|---|
+| 0.5.5 | 1.0.3, 1.0.4 | |
 | 0.5.4 | 1.0.3, 1.0.4 | No voices after the game was started in another language and switched to English in the settings: restart the game. |
 | 0.5.3 | 1.0.3 | |
 | 0.5.2 | 1.0.3 | |

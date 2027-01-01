@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.5 – 2027-01-01
+
+For LethalFantasy beta 1.0.3 and 1.0.4.
+
+- Fix: no voices after the game was started in another language and switched to English in the settings. The cause
+  is in the game (the he/she/they words are missing after the switch), which could also break its own dialogue lines
+  with such a word; the plugin now sets them up.
+- Fix: in every game language except English, lines with a he/she/they version stayed silent instead of using the
+  English voice.
+- The mod is now called "Text to Speech" in LF Mod Menu and in the log. Settings and voice packs are not affected.
+
 ## 0.5.4 – 2026-12-28
 
 For LethalFantasy beta 1.0.3.

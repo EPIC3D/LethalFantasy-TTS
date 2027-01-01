@@ -287,13 +287,25 @@ namespace LethalFantasyTTS
             yield return "en";
         }
 
+        /// <summary>he / she / they: the ending of files for lines that address the player. Read from the setting, not
+        /// from Localization.AddIdentity("{they}"): that only knows the words in English, and throws after a switch
+        /// from another language to English.</summary>
+        private static string IdentityWord()
+        {
+            switch (Localization.SelectedIdentity)
+            {
+                case LocalizationIdentity.Male: return "he";
+                case LocalizationIdentity.Female: return "she";
+                default: return "they";
+            }
+        }
+
         private static string FindPackFileIn(string langDir, CharacterType character, string text, string key, bool hashNames)
         {
             if (!Directory.Exists(langDir)) return null;
             if (!string.IsNullOrEmpty(key))
             {
-                // The game's own identity word for {they}: he / she / they.
-                string ident = Localization.AddIdentity("{they}");
+                string ident = IdentityWord();
                 string folder = CharacterFolder(character);
                 if (folder != null)
                 {

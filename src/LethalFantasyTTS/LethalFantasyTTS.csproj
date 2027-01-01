@@ -15,7 +15,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>LFTTS</AssemblyName>
     <RootNamespace>LethalFantasyTTS</RootNamespace>
-    <Version>0.5.4</Version>
+    <Version>0.5.5</Version>
     <Product>LethalFantasy TTS</Product>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
